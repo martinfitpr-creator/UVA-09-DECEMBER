@@ -1,0 +1,6 @@
+{
+  "name": "Uva Cleaning and Pest Control Services",
+  "description": "A Cleaner Space, A Healthier You. Cleaning and pest control for homes and offices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
