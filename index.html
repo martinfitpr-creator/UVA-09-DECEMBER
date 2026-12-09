@@ -10,7 +10,24 @@
     <meta name="keywords" content="UVA, cleaning services, pest control, fumigation, home cleaning, office cleaning" />
     <meta name="author" content="UVA Cleaning and Pest Control Services (Pty) Ltd." />
     <meta name="robots" content="index, follow" />
-    <link rel="preload" as="image" href="/images/hero-cleaning.jpg" fetchpriority="high" />
+    <script>
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      const heroImage = path === '/about'
+        ? '/images/about-cleaning-hero.jpg'
+        : path === '/services'
+          ? '/images/services-hero.jpg'
+          : path === '/' || path === '/index.html'
+            ? '/images/hero-cleaning.jpg'
+            : null;
+      if (heroImage) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.href = heroImage;
+        preload.fetchPriority = 'high';
+        document.head.appendChild(preload);
+      }
+    </script>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

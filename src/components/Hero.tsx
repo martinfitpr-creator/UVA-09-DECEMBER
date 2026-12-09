@@ -1,34 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { getWhatsAppLink, DEFAULT_WHATSAPP_MESSAGE } from '../data';
+import React from 'react';
+import { getWhatsAppLink, DEFAULT_WHATSAPP_MESSAGE, servicesData } from '../data';
 import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { servicesData } from '../data';
 
 const heroImg = '/images/hero-cleaning.jpg';
 
 /* ─── Main Hero ───────────────────────────────────────────────── */
 export const Hero: React.FC = () => {
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Trigger immediately — hero is always above the fold
-    setInView(true);
-    const observer = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setInView(true); },
-      { threshold: 0.05 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="home"
-      ref={ref}
-      className="relative flex flex-col overflow-hidden"
-      style={{ height: '100dvh', minHeight: '100svh' }}
+      className="relative flex min-h-screen flex-col overflow-hidden"
+      style={{ minHeight: '100svh' }}
     >
       {/* ── Full-bleed hero image ── */}
       <div className="absolute inset-0 z-0">
@@ -70,8 +54,8 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* ── Subtle decorative blobs ── */}
-      <div className="absolute top-24 left-[38%] w-[320px] h-[320px] rounded-full bg-brand-turquoise/8 blur-3xl pointer-events-none z-[1]" />
-      <div className="absolute bottom-20 left-8 w-[200px] h-[200px] rounded-full bg-brand-blue/12 blur-2xl pointer-events-none z-[1]" />
+      <div className="absolute top-24 left-[38%] hidden h-[320px] w-[320px] rounded-full bg-brand-turquoise/8 blur-3xl pointer-events-none z-[1] sm:block" />
+      <div className="absolute bottom-20 left-8 hidden h-[200px] w-[200px] rounded-full bg-brand-blue/12 blur-2xl pointer-events-none z-[1] sm:block" />
 
       {/* ── Content column ── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-10 md:pt-32 flex-1 flex items-center">
@@ -80,7 +64,7 @@ export const Hero: React.FC = () => {
           {/* ── Apple-style micro badge ── */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-7 shadow-xl"
             style={{
@@ -96,7 +80,7 @@ export const Hero: React.FC = () => {
           {/* ── Headline ── */}
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08 }}
             className="font-extrabold text-white tracking-tight mb-7"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 3.75rem)', lineHeight: 1.07 }}
@@ -117,7 +101,7 @@ export const Hero: React.FC = () => {
           {/* ── Subheadline ── */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.17 }}
             className="text-white leading-relaxed mb-9 [text-shadow:0_1px_3px_rgba(0,0,0,0.75)]"
             style={{ fontSize: '1.0625rem', maxWidth: 620 }}
@@ -138,7 +122,7 @@ export const Hero: React.FC = () => {
           {/* ── CTA Buttons ── */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.26 }}
             className="flex flex-col md:flex-row items-stretch md:items-center gap-3.5 mb-9"
             id="hero-cta-group"
@@ -173,7 +157,7 @@ export const Hero: React.FC = () => {
       {/* ── UVA services strip — scrolling marquee ── */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.8 }}
         className="absolute bottom-0 inset-x-0 z-10 border-t border-white/10 overflow-hidden"
         style={{ background: 'rgba(15,26,46,0.78)', backdropFilter: 'blur(8px)' }}

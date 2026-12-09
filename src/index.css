@@ -71,8 +71,6 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0;
   background: rgba(15, 26, 46, 0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 4px 18px rgba(15, 26, 46, 0.25);
   padding: 10px 0;
 }
@@ -253,7 +251,19 @@
 @media (prefers-reduced-motion: reduce) {
   .cta-green,
   .floating-whatsapp::before,
-  .animate-bounce-slow {
+  .animate-bounce-slow,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-spin-slow,
+  .animate-marquee,
+  .results-strip-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta-green,
+  .floating-whatsapp::before {
     animation: none;
   }
 }
