@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-const heroImg = '/images/hero-cleaning.jpg';
+const heroImg = '/images/home-hero.jpg';
 
 /* ─── Main Hero ───────────────────────────────────────────────── */
 export const Hero: React.FC = () => {
@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 z-0">
         <img
           src={heroImg}
-          alt="Cleaning a marble table"
+          alt="UVA cleaning professionals maintaining a commercial space"
           className="w-full h-full object-cover hero-img-pos"
           fetchPriority="high"
           decoding="async"
